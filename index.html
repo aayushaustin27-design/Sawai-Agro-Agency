@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriGrow - Premium Agricultural Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-green: #2E7D32;
+            --light-green: #81C784;
+            --dark-green: #1B5E20;
+            --earthy-brown: #795548;
+            --light-brown: #D7CCC8;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --accent-orange: #FF6F00;
+        }
+
+        body {
+            color: var(--dark-green);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 30px;
+            color: var(--primary-green);
+        }
+
+        .lang-toggle {
+            background-color: var(--light-green);
+            color: var(--white);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .lang-toggle:hover {
+            background-color: var(--primary-green);
+        }
+
+        nav {
+            padding: 15px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+        }
+
+        .nav-menu li {
+            margin: 0 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark-green);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.8), rgba(27, 94, 32, 0.8)), url('https://picsum.photos/seed/agriculture/1600/900.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 90px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-orange);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #e65100;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-green);
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-orange);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid var(--light-gray);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--light-green);
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary-green);
+            font-size: 1.5rem;
+        }
+
+        .service-content p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--light-gray);
+        }
+
+        .testimonial-slider {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .testimonial {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--light-green);
+            margin: 0 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-dot.active {
+            background-color: var(--primary-green);
+            transform: scale(1.2);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-form {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-green);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--dark-green);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-item p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--light-green);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--light-green);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--accent-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                margin: 15px 0;
+            }
+
+            .hero {
+                height: 70vh;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Hindi Language Styles */
+        [lang="hi"] {
+            font-family: 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>AgriGrow</span>
+                </div>
+                <button class="lang-toggle" id="langToggle">हिंदी</button>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <div class="header-top">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-en="Premium Agricultural Solutions" data-hi="प्रीमियम कृषि समाधान">Premium Agricultural Solutions</h1>
+            <p data-en="Nurturing growth, cultivating success for farmers worldwide" data-hi="वैश्विक किसानों के लिए विकास को पोषण देना, सफलता की खेती करना">Nurturing growth, cultivating success for farmers worldwide</p>
+            <a href="#services" class="cta-button" data-en="Explore Our Products" data-hi="हमारे उत्पादों का अन्वेषण करें">Explore Our Products</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title" data-en="About Us" data-hi="हमारे बारे में">About Us</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p data-en="AgriGrow has been at the forefront of agricultural innovation for over two decades. We specialize in developing high-quality fertilizers and sustainable farming solutions that increase crop yield while preserving the environment." data-hi="एग्रीग्रो दो दशकों से अधिक समय से कृषि नवाचार के सबसे आगे है। हम उच्च-गुणवत्ता वाले उर्वरक और टिकाऊ खेती समाधान विकसित करने में विशेषज्ञता रखते हैं जो पर्यावरण को संरक्षित रखते हुए फसल उपज बढ़ाते हैं।">
+                        AgriGrow has been at the forefront of agricultural innovation for over two decades. We specialize in developing high-quality fertilizers and sustainable farming solutions that increase crop yield while preserving the environment.
+                    </p>
+                    <p data-en="Our commitment to research and development ensures that we provide farmers with cutting-edge products that meet the evolving challenges of modern agriculture. We believe in empowering farmers with knowledge and resources to achieve sustainable prosperity." data-hi="अनुसंधान और विकास के प्रति हमारी प्रतिबद्धता यह सुनिश्चित करती है कि हम किसानों को आधुनिक कृषि की विकसित चुनौतियों का सामना करने वाले अत्याधुनिक उत्पाद प्रदान करें। हम टिकाऊ समृद्धि हासिल करने के लिए ज्ञान और संसाधनों के साथ किसानों को सशक्त बनाने में विश्वास करते हैं।">
+                        Our commitment to research and development ensures that we provide farmers with cutting-edge products that meet the evolving challenges of modern agriculture. We believe in empowering farmers with knowledge and resources to achieve sustainable prosperity.
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="https://picsum.photos/seed/farm/600/400.jpg" alt="Farm field">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title" data-en="Our Services" data-hi="हमारी सेवाएं">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 data-en="Premium Fertilizers" data-hi="प्रीमियम उर्वरक">Premium Fertilizers</h3>
+                        <p data-en="Our scientifically formulated fertilizers provide essential nutrients for optimal crop growth and maximum yield potential." data-hi="हमारे वैज्ञानिक रूप से तैयार किए गए उर्वरक इष्टतम फसल विकास और अधिकतम उपज क्षमता के लिए आवश्यक पोषक तत्व प्रदान करते हैं।">
+                            Our scientifically formulated fertilizers provide essential nutrients for optimal crop growth and maximum yield potential.
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 data-en="Organic Solutions" data-hi="जैविक समाधान">Organic Solutions</h3>
+                        <p data-en="Eco-friendly organic products that enhance soil health naturally while protecting the environment for future generations." data-hi="पर्यावरण-अनुकूल जैविक उत्पाद जो स्वाभाविक रूप से मिट्टी के स्वास्थ्य को बढ़ाते हैं और भविष्य की पीढ़ियों के लिए पर्यावरण की रक्षा करते हैं।">
+                            Eco-friendly organic products that enhance soil health naturally while protecting the environment for future generations.
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 data-en="Soil Testing & Analysis" data-hi="मिट्टी परीक्षण और विश्लेषण">Soil Testing & Analysis</h3>
+                        <p data-en="Comprehensive soil analysis services to help farmers understand their soil composition and make informed decisions." data-hi="किसानों को अपनी मिट्टी की संरचना को समझने और सूचित निर्णय लेने में मदद करने के लिए व्यापक मिट्टी विश्लेषण सेवाएं।">
+                            Comprehensive soil analysis services to help farmers understand their soil composition and make informed decisions.
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 data-en="Farmer Training" data-hi="किसान प्रशिक्षण">Farmer Training</h3>
+                        <p data-en="Educational programs and workshops designed to equip farmers with the latest agricultural techniques and best practices." data-hi="किसानों को नवीनतम कृषि तकनीकों और सर्वोत्तम प्रथाओं से लैस करने के लिए डिज़ाइन किए गए शैक्षिक कार्यक्रम और कार्यशालाएं।">
+                            Educational programs and workshops designed to equip farmers with the latest agricultural techniques and best practices.
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 data-en="Supply Chain Solutions" data-hi="आपूर्ति श्रृंखला समाधान">Supply Chain Solutions</h3>
+                        <p data-en="Efficient logistics and distribution network ensuring timely delivery of our products to farmers across the region." data-hi="कुशल रसद और वितरण नेटवर्क जो क्षेत्र भर में किसानों को हमारे उत्पादों का समय पर वितरण सुनिश्चित करता है।">
+                            Efficient logistics and distribution network ensuring timely delivery of our products to farmers across the region.
+                        </p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3 data-en="Crop Advisory" data-hi="फसल सलाह">Crop Advisory</h3>
+                        <p data-en="Expert guidance on crop selection, rotation strategies, and pest management to maximize agricultural productivity." data-hi="कृषि उत्पादकता को अधिकतम करने के लिए फसल चयन, फसल चक्र रणनीतियों और कीट प्रबंधन पर विशेषज्ञ मार्गदर्शन।">
+                            Expert guidance on crop selection, rotation strategies, and pest management to maximize agricultural productivity.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-en="What Farmers Say" data-hi="किसान क्या कहते हैं">What Farmers Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial active">
+                    <p class="testimonial-text" data-en="AgriGrow's fertilizers have transformed my farm. My crop yield has increased by 40% in just one season, and the soil quality has improved significantly." data-hi="एग्रीग्रो के उर्वरकों ने मेरे खेत को बदल दिया है। मेरी फसल की पैदावार सिर्फ एक सीजन में 40% बढ़ गई है, और मिट्टी की गुणवत्ता में भी काफी सुधार हुआ है।">
+                        AgriGrow's fertilizers have transformed my farm. My crop yield has increased by 40% in just one season, and the soil quality has improved significantly.
+                    </p>
+                    <p class="testimonial-author">- Rajesh Kumar, Punjab</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text" data-en="The training programs provided by AgriGrow have been invaluable. I've learned sustainable farming techniques that have reduced my costs while increasing my profits." data-hi="एग्रीग्रो द्वारा प्रदान किए गए प्रशिक्षण कार्यक्रम अमूल्य रहे हैं। मैंने टिकाऊ खेती तकनीकें सीखी हैं जिससे मेरी लागत कम हो गई है और मेरा मुनाफा बढ़ गया है।">
+                        The training programs provided by AgriGrow have been invaluable. I've learned sustainable farming techniques that have reduced my costs while increasing my profits.
+                    </p>
+                    <p class="testimonial-author">- Sunita Devi, Maharashtra</p>
+                </div>
+                <div class="testimonial">
+                    <p class="testimonial-text" data-en="I've been using AgriGrow's organic solutions for three years now. The quality of my produce has improved, and I'm getting better prices in the market." data-hi="मैं तीन साल से एग्रीग्रो के जैविक समाधानों का उपयोग कर रहा हूं। मेरे उत्पाद की गुणवत्ता में सुधार हुआ है, और मुझे बाजार में बेहतर कीमतें मिल रही हैं।">
+                        I've been using AgriGrow's organic solutions for three years now. The quality of my produce has improved, and I'm getting better prices in the market.
+                    </p>
+                    <p class="testimonial-author">- Amit Patel, Gujarat</p>
+                </div>
+            </div>
+            <div class="testimonial-controls">
+                <span class="testimonial-dot active" data-index="0"></span>
+                <span class="testimonial-dot" data-index="1"></span>
+                <span class="testimonial-dot" data-index="2"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-en="Contact Us" data-hi="हमसे संपर्क करें">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-en="Name" data-hi="नाम">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-en="Email" data-hi="ईमेल">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-en="Message" data-hi="संदेश">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" data-en="Send Message" data-hi="संदेश भेजें">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p data-en="123 Agri Park, Farm Road, New Delhi, India - 110001" data-hi="123 एग्री पार्क, फार्म रोड, नई दिल्ली, भारत - 110001">
+                            123 Agri Park, Farm Road, New Delhi, India - 110001
+                        </p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <p data-en="+91 98765 43210" data-hi="+91 98765 43210">+91 98765 43210</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p data-en="info@agrigrow.in" data-hi="info@agrigrow.in">info@agrigrow.in</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <p data-en="Monday - Saturday: 9:00 AM - 6:00 PM" data-hi="सोमवार - शनिवार: सुबह 9:00 बजे - शाम 6:00 बजे">
+                            Monday - Saturday: 9:00 AM - 6:00 PM
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-en="AgriGrow" data-hi="एग्रीग्रो">AgriGrow</h3>
+                    <p data-en="Premium agricultural solutions for sustainable farming and increased productivity." data-hi="टिकाऊ खेती और बढ़ी हुई उत्पादकता के लिए प्रीमियम कृषि समाधान।">
+                        Premium agricultural solutions for sustainable farming and increased productivity.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-en="Home" data-hi="होम">Home</a></li>
+                        <li><a href="#about" data-en="About Us" data-hi="हमारे बारे में">About Us</a></li>
+                        <li><a href="#services" data-en="Services" data-hi="सेवाएं">Services</a></li>
+                        <li><a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-en="Our Products" data-hi="हमारे उत्पाद">Our Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-en="Organic Fertilizers" data-hi="जैविक उर्वरक">Organic Fertilizers</a></li>
+                        <li><a href="#" data-en="Crop Protection" data-hi="फसल सुरक्षा">Crop Protection</a></li>
+                        <li><a href="#" data-en="Soil Conditioners" data-hi="मिट्टी कंडीशनर">Soil Conditioners</a></li>
+                        <li><a href="#" data-en="Seeds & Planting" data-hi="बीज और रोपण">Seeds & Planting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-en="Newsletter" data-hi="न्यूज़लेटर">Newsletter</h3>
+                    <p data-en="Subscribe to our newsletter for the latest updates and offers." data-hi="नवीनतम अपडेट और ऑफ़र के लिए हमारे न्यूज़लेटर की सदस्यता लें।">
+                        Subscribe to our newsletter for the latest updates and offers.
+                    </p>
+                    <form style="margin-top: 15px;">
+                        <input type="email" placeholder="Your email address" style="width: 100%; padding: 10px; border-radius: 5px; border: none; margin-bottom: 10px;">
+                        <button type="submit" class="submit-btn" style="width: 100%;" data-en="Subscribe" data-hi="सदस्यता लें">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-en="&copy; 2023 AgriGrow. All Rights Reserved." data-hi="&copy; 2023 एग्रीग्रो। सर्वाधिकार सुरक्षित।">
+                    &copy; 2023 AgriGrow. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Language Toggle
+        const langToggle = document.getElementById('langToggle');
+        let currentLang = 'en';
+
+        langToggle.addEventListener('click', () => {
+            if (currentLang === 'en') {
+                currentLang = 'hi';
+                langToggle.textContent = 'English';
+                document.documentElement.lang = 'hi';
+            } else {
+                currentLang = 'en';
+                langToggle.textContent = 'हिंदी';
+                document.documentElement.lang = 'en';
+            }
+            updateLanguage();
+        });
+
+        function updateLanguage() {
+            const elements = document.querySelectorAll('[data-en][data-hi]');
+            elements.forEach(element => {
+                if (currentLang === 'hi') {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = element.getAttribute('data-hi');
+                    } else {
+                        element.textContent = element.getAttribute('data-hi');
+                    }
+                } else {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = element.getAttribute('data-en');
+                    } else {
+                        element.textContent = element.getAttribute('data-en');
+                    }
+                }
+            });
+        }
+
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        const dots = document.querySelectorAll('.testimonial-dot');
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            testimonials.forEach(testimonial => {
+                testimonial.classList.remove('active');
+            });
+            dots.forEach(dot => {
+                dot.classList.remove('active');
+            });
+            
+            testimonials[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentTestimonial = index;
+        }
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showTestimonial(index);
+            });
+        });
+
+        // Auto-rotate testimonials
+        setInterval(() => {
+            let next = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(next);
+        }, 5000);
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Simple form validation
+            if (name && email && message) {
+                // Create success message
+                const successMessage = document.createElement('div');
+                successMessage.style.backgroundColor = '#4CAF50';
+                successMessage.style.color = 'white';
+                successMessage.style.padding = '15px';
+                successMessage.style.marginTop = '20px';
+                successMessage.style.borderRadius = '5px';
+                successMessage.style.textAlign = 'center';
+                
+                if (currentLang === 'hi') {
+                    successMessage.textContent = 'धन्यवाद! आपका संदेश सफलतापूर्वक भेजा गया है।';
+                } else {
+                    successMessage.textContent = 'Thank you! Your message has been sent successfully.';
+                }
+                
+                // Add success message to form
+                contactForm.appendChild(successMessage);
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Remove success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.remove();
+                }, 5000);
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Close mobile menu if open
+                navMenu.classList.remove('active');
+                
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
